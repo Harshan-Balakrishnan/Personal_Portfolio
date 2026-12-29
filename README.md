@@ -24,7 +24,7 @@ cargo test --manifest-path lab/Cargo.toml
 cargo build --manifest-path lab/Cargo.toml --release --target wasm32-unknown-unknown
 cp lab/target/wasm32-unknown-unknown/release/hb_lab.wasm lab/engine.wasm
 ```
-Without the built file the site transparently uses a tested JS implementation. The UI displays the active engine. The quality workflow builds and validates Rust but does not publish the generated artifact or deploy production.
+Without the built file the site transparently uses a tested JS implementation. The UI displays the active engine. The quality workflow builds and validates Rust, then assembles a downloadable hb-portfolio-preview artifact containing the compiled WASM. It does not deploy production.
 
 ## Release checklist
 Review content, portrait, links and mobile layout. Confirm the actual hosting configuration before merging. A static host should publish the root folder including content and assets. To enable Rust on the public site, include the compiled lab/engine.wasm in the deployment artifact. No fake CV link is displayed; add a verified PDF when available.
