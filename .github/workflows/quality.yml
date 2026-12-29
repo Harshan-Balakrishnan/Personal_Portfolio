@@ -20,6 +20,8 @@ jobs:
       - name: Verify WASM export
         run: |
           node --input-type=module -e "import {readFileSync} from 'node:fs'; const {instance}=await WebAssembly.instantiate(readFileSync('lab/target/wasm32-unknown-unknown/release/hb_lab.wasm')); if(instance.exports.regression_slope(3,6,12,14,28)!==2) process.exit(1)"
+      - name: Check published WASM matches source build
+        run: cmp lab/engine.wasm lab/target/wasm32-unknown-unknown/release/hb_lab.wasm
       - name: Assemble static preview including Rust
         run: |
           mkdir -p dist/assets dist/content dist/lab
@@ -27,7 +29,7 @@ jobs:
           cp assets/portrait.webp dist/assets/
           cp content/projects.json dist/content/
           if [ -d favicon_io ]; then cp -R favicon_io dist/; fi
-          cp lab/target/wasm32-unknown-unknown/release/hb_lab.wasm dist/lab/engine.wasm
+          cp lab/engine.wasm dist/lab/engine.wasm
       - name: Install browser test tooling
         run: |
           npm install --no-save --package-lock=false playwright@1.56.1
