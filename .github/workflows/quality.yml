@@ -20,3 +20,16 @@ jobs:
       - name: Verify WASM export
         run: |
           node --input-type=module -e "import {readFileSync} from 'node:fs'; const {instance}=await WebAssembly.instantiate(readFileSync('lab/target/wasm32-unknown-unknown/release/hb_lab.wasm')); if(instance.exports.regression_slope(3,6,12,14,28)!==2) process.exit(1)"
+      - name: Assemble static preview including Rust
+        run: |
+          mkdir -p dist/assets dist/content dist/lab
+          cp index.html style.css app.js lab-engine.js dist/
+          cp assets/portrait.webp dist/assets/
+          cp content/projects.json dist/content/
+          if [ -d favicon_io ]; then cp -R favicon_io dist/; fi
+          cp lab/target/wasm32-unknown-unknown/release/hb_lab.wasm dist/lab/engine.wasm
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hb-portfolio-preview
+          path: dist/
+          if-no-files-found: error
