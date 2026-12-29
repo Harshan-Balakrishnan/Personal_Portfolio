@@ -1,0 +1,5 @@
+[
+ {"title":"Retail sales analysis","kind":"Data analysis · Notebook","question":"Where does retail performance differ by region and category?","description":"Exploratory analysis with a sample Superstore dataset, using Python, Pandas and visualisation.","url":"https://github.com/Harshan-Balakrishnan/Sales-Data-Analysis-project-using-Python"},
+ {"title":"Lanka Lottery Voice","kind":"Multilingual access · Prototype","question":"How can information become easier to access across languages?","description":"A photo-first, voice-friendly concept in Tamil, Sinhala and English. Not a verified prize engine or official results service.","url":"https://github.com/Harshan-Balakrishnan/lanka-lottery-voice"},
+ {"title":"JIC Van Manager","kind":"Business operations · Prototype","question":"How can small businesses collect more useful operational data?","description":"A multilingual concept for product, stock, sales and expense workflows; a foundation for future business analytics.","url":"https://github.com/Harshan-Balakrishnan/Janushan-Ice-Cream-Van-Manager"}
+]
