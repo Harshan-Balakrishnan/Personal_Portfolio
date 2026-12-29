@@ -28,6 +28,11 @@ jobs:
           cp content/projects.json dist/content/
           if [ -d favicon_io ]; then cp -R favicon_io dist/; fi
           cp lab/target/wasm32-unknown-unknown/release/hb_lab.wasm dist/lab/engine.wasm
+      - name: Install browser test tooling
+        run: |
+          npm install --no-save --package-lock=false playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - run: node tests/browser.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: hb-portfolio-preview
