@@ -6,7 +6,7 @@ A static, portrait-led editorial portfolio focused on data science and AI. No da
 - Edit `content/projects.json` to update publicly visible projects (title, kind/status, question, description, HTTPS GitHub URL).
 - Edit the biography, contacts and education directly in the clearly labelled sections of `index.html`.
 - Replace `assets/portrait.webp` with an approved portrait and update its alt text/dimensions.
-- CSS variables in `style.css` define the theme.
+- CSS variables in `editorial.css` define the theme.
 - Do not publish private datasets, personal identifiers, unconfirmed credentials or placeholder results.
 
 ## Run locally

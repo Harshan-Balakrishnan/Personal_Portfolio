@@ -25,7 +25,7 @@ jobs:
       - name: Assemble static preview including Rust
         run: |
           mkdir -p dist/assets dist/content dist/lab
-          cp index.html style.css app.js lab-engine.js dist/
+          cp index.html editorial.css app.js lab-engine.js dist/
           cp assets/portrait.webp dist/assets/
           cp content/projects.json dist/content/
           if [ -d favicon_io ]; then cp -R favicon_io dist/; fi
